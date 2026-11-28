@@ -4,6 +4,7 @@ using com.github.fredjk_gh.PluginCommon.Utilities;
 using Observatory.Framework.Interfaces;
 using System.Diagnostics;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace com.github.fredjk_gh.PluginCommon.Data.Spansh
 {

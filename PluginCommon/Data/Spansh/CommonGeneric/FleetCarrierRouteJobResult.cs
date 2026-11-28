@@ -8,7 +8,7 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
     public class FleetCarrierRouteJobResult : JobResult
     {
         [JsonPropertyName("parameters")]
-        public Parameters Paramrs { get; set; }
+        public Parameters Params { get; set; }
 
         [JsonPropertyName("result")]
         public RouteResult Result { get; set; }
@@ -38,21 +38,28 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
             public int Mass { get; set; } = 25000;
 
             [JsonPropertyName("source_system")]
-            public string SourceSystem { get; set; }
+            public SpanshSystemInfo SourceSystem { get; set; }
+
+            [JsonIgnore]
+            public string RequestSourceSystemName { get; set; }
 
             [JsonPropertyName("tritium_amount")]
             public int TritiumAmount { get; set; }
 
             [JsonPropertyName("refuel_destinations")]
-            public List<string> RefuelDestinations { get; set; }
+            public List<SpanshSystemInfo> RefuelDestinations { get; set; }
 
             [JsonPropertyName("destination_systems")]
-            public List<string> DestinationSystems { get; set; }
+            public List<SpanshSystemInfo> DestinationSystems { get; set; }
+
+            [JsonIgnore]
+            public List<string> RequestDestinationSystemNames { get; set; }
 
             public bool IsValid()
             {
-                if (string.IsNullOrWhiteSpace(SourceSystem)) return false;
-                if (DestinationSystems != null && DestinationSystems.Count > 0 && DestinationSystems.Any(d => string.IsNullOrWhiteSpace(d))) return false;
+                // TODO: Use DestinationSystems and SourceSystem if properly provided 
+                if (string.IsNullOrWhiteSpace(RequestSourceSystemName)) return false;
+                if (RequestDestinationSystemNames != null && RequestDestinationSystemNames.Count > 0 && RequestDestinationSystemNames.Any(d => string.IsNullOrWhiteSpace(d))) return false;
                 if (CapacityUsed <= 0 || CapacityUsed > Capacity) return false;
                 if (CurrentFuel <= 0 || CurrentFuel > 1000) return false;
                 if (!(Capacity == 25000 || Capacity == 60000)) return false;
@@ -69,18 +76,20 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
                 bool first = true;
                 foreach (var p in GetType().GetProperties())
                 {
+                    // TODO: Use DestinationSystems and SourceSystem if properly provided 
+                    if (p.Name == "RefuelDestinations" || p.Name == "DestinationSystems" || p.Name == "SourceSystem")
+                        continue; // Not used for requests. Bit of a hack, but here we are.
+
                     string paramName = "";
                     string value = "";
-
-                    if (p.GetCustomAttribute(typeof(JsonPropertyNameAttribute)) is not JsonPropertyNameAttribute propNameAttr) continue;
-
-                    paramName = propNameAttr.Name;
-                    if (p.Name == "DestinationSystems")
+                    
+                    if (p.Name == "RequestDestinationSystemNames")
                     {
-                        if (DestinationSystems == null || DestinationSystems.Count == 0) continue;
+                        paramName = "destination_systems";
+                        if (RequestDestinationSystemNames == null || RequestDestinationSystemNames.Count == 0) continue;
 
                         // Cheat a bit
-                        value = string.Join('&', DestinationSystems
+                        value = string.Join('&', RequestDestinationSystemNames
                             .Where(v => !string.IsNullOrWhiteSpace(v))
                             .Select(v => $"{paramName}={Uri.EscapeDataString(v.Trim())}"));
 
@@ -92,7 +101,16 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
                         }
                         continue;
                     }
-                    if (p.Name == "RefuelDestinations") continue; // Not used.
+                    else if (p.Name == "RequestSourceSystemName")
+                    {
+                        paramName = "source_system";
+                    }
+                    else
+                    {
+                        if (p.GetCustomAttribute(typeof(JsonPropertyNameAttribute)) is not JsonPropertyNameAttribute propNameAttr)
+                            continue;
+                        paramName = propNameAttr?.Name;
+                    }
 
                     string unescaped = p.GetValue(this).ToString().Trim();
                     if (!string.IsNullOrWhiteSpace(unescaped))
@@ -129,22 +147,21 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
             public int Mass { get; init; }
 
             [JsonPropertyName("source")]
-            public string Source { get; init; }
+            public SpanshSystemInfo Source { get; init; }
 
             [JsonPropertyName("tritium_stored")]
             public int TritiumStored { get; init; }
 
             [JsonPropertyName("refuel_destinations")]
-            public List<string> RefuelDestinations { get; set; }
+            public List<SpanshSystemInfo> RefuelDestinations { get; set; }
 
             [JsonPropertyName("destinations")]
-            public List<string> Destinations { get; set; }
+            public List<SpanshSystemInfo> Destinations { get; set; }
 
             [JsonPropertyName("jumps")]
             public List<Jump> Jumps { get; init; }
 
-
-            public Jump? Find(string systemName)
+            public Jump Find(string systemName)
             {
                 int index = IndexOf(systemName);
                 if (index == -1) return null;
@@ -186,8 +203,37 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
                 return index;
             }
         }
+        public class SpanshSystemInfo : GenericJsonBase
+        {
+            [JsonPropertyName("id64")]
+            [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+            public ulong Id64 { get; init; }
 
-        public class Jump : GenericJsonBase
+            [JsonPropertyName("name")]
+            public string SystemName { get; init; }
+
+            [JsonPropertyName("x")]
+            public double X { get; init; }
+
+            [JsonPropertyName("y")]
+            public double Y { get; init; }
+
+            [JsonPropertyName("z")]
+            public double Z { get; init; }
+
+            [JsonIgnore]
+            public StarPosition Position
+            {
+                get => new()
+                {
+                    x = X,
+                    y = Y,
+                    z = Z,
+                };
+            }
+        }
+
+        public class Jump : SpanshSystemInfo
         {
             [JsonPropertyName("distance")]
             public double Distance { get; init; }
@@ -203,9 +249,6 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
 
             [JsonPropertyName("has_icy_ring")]
             public bool HasIcyRing { get; init; }
-
-            [JsonPropertyName("id64")]
-            public ulong Id64 { get; init; }
 
             [JsonIgnore]
             public bool IsDesiredDestination
@@ -230,34 +273,11 @@ namespace com.github.fredjk_gh.PluginCommon.Data.Spansh.CommonGeneric
             [JsonPropertyName("must_restock")]
             public int MustRestockInt { get; set; }
 
-            [JsonPropertyName("name")]
-            public string SystemName { get; init; }
-
             [JsonPropertyName("restock_amount")]
-            public int RstockAmount { get; init; }
+            public int RestockAmount { get; init; }
 
             [JsonPropertyName("tritium_in_market")]
             public int TritiumInMarket { get; init; }
-
-            [JsonPropertyName("x")]
-            public double X { get; init; }
-
-            [JsonPropertyName("y")]
-            public double Y { get; init; }
-
-            [JsonPropertyName("z")]
-            public double Z { get; init; }
-
-            [JsonIgnore]
-            public StarPosition Position
-            {
-                get => new()
-                {
-                    x = X,
-                    y = Y,
-                    z = Z,
-                };
-            }
         }
     }
 }

@@ -124,7 +124,7 @@ namespace com.github.fredjk_gh.ObservatoryFleetCommander
 
             if (carrierData.HasRoute)
             {
-                txtDestSystem.Text = carrierData.Route.Destinations.LastOrDefault();
+                txtDestSystem.Text = carrierData.Route.Destinations.LastOrDefault()?.SystemName ?? string.Empty;
                 btnClearRoute.Visible = true;
                 btnClearRoute.Enabled = true;
 
@@ -132,7 +132,7 @@ namespace com.github.fredjk_gh.ObservatoryFleetCommander
                 {
                     var nextSystem = nextJump.SystemName;
                     Misc.SetTextToClipboard(nextSystem);
-                    SetOutput($"Route to {carrierData.Route.Destinations.LastOrDefault()} detected; next jump is {nextSystem} and has been placed on the clipboard.");
+                    SetOutput($"Route to {carrierData.Route.Destinations.LastOrDefault()?.SystemName ?? "(unknown system)" } detected; next jump is {nextSystem} and has been placed on the clipboard.");
                 }
                 // Otherwise, route is presumably completed or we're not on-course... Either way, enable clearing it.
             }
@@ -183,6 +183,7 @@ namespace com.github.fredjk_gh.ObservatoryFleetCommander
             // Disable UI elements to prevent fiddling.
             btnGenerateRoute.Enabled = false;
             ToggleInputs(false);
+            SetOutput();
 
             // Maybe make this a member variable and use it to enable btnGenerateRoute?
             CarrierData data = (CarrierData)cbCarriers.SelectedItem;
@@ -190,8 +191,8 @@ namespace com.github.fredjk_gh.ObservatoryFleetCommander
             // Create a request
             FleetCarrierRouteJobResult.Parameters req = new()
             {
-                SourceSystem = txtStartSystem.Text.Trim(),
-                DestinationSystems = [.. txtDestSystem.Text.Trim().Split(',').Where(d => !string.IsNullOrWhiteSpace(d))],
+                RequestSourceSystemName = txtStartSystem.Text.Trim(),
+                RequestDestinationSystemNames = [.. txtDestSystem.Text.Trim().Split(',').Where(d => !string.IsNullOrWhiteSpace(d))],
                 CurrentFuel = data.CarrierFuel,
                 CapacityUsed = (int)nudUsedCapacity.Value,
                 Capacity = data.CarrierCapacity,
