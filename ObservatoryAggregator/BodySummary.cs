@@ -45,6 +45,23 @@ namespace com.github.fredjk_gh.ObservatoryAggregator
             set => _bodySignals = value;
         }
 
+        public SAASignalsFound LatestSignals
+        {
+            get
+            {
+                SAASignalsFound latest = _bodySignals; // FSS usually happens first.
+                if (_saaSignals is not null && latest is not null)
+                {
+                    if (_saaSignals.TimestampDateTime > latest.TimestampDateTime)
+                        latest = _saaSignals;
+                }
+                else if (latest is null && _saaSignals is not null)
+                    latest = _saaSignals; // Happens for rings.
+
+                return latest;
+            }
+        }
+
         public Scan Scan
         {
             get => _scan;

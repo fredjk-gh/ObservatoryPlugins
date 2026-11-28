@@ -239,9 +239,9 @@ namespace com.github.fredjk_gh.ObservatoryAggregator
                         Visible = isLandable,
                     });
 
-                if (bodySummary.BodySignals != null)
+                if (bodySummary.LatestSignals != null)
                 {
-                    foreach (var signal in bodySummary.BodySignals.Signals)
+                    foreach (var signal in bodySummary.LatestSignals.Signals)
                     {
                         switch (signal.Type)
                         {
