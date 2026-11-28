@@ -10,8 +10,7 @@
   </PropertyGroup>
 	
 	<PropertyGroup>
-    <VersionPrefix>1.5.0.$([System.DateTime]::UtcNow.ToString("yy"))$([System.DateTime]::UtcNow.DayOfYear.ToString().PadLeft(3, '0'))</VersionPrefix>
-    <VersionSuffix>beta</VersionSuffix>
+    <VersionPrefix>1.5.1.$([System.DateTime]::UtcNow.ToString("yy"))$([System.DateTime]::UtcNow.DayOfYear.ToString().PadLeft(3, '0'))</VersionPrefix>
     <RootNamespace>com.github.fredjk_gh.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
     <OutputType>Library</OutputType>
 	  <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>

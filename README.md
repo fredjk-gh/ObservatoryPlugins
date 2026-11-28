@@ -21,8 +21,8 @@ After checking and adjusting settings, I recommend running `Read All`.
 The Aggregator plugin is a notification log -- collecting notifications from all other plugins into one place to reduce the number of times you need to switch between plugins.
 
 *  Status: Stable + Beta
-*  Download latest Stable (requires Observatory Core >= 1.5.2): [Aggregator-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/Aggregator-v1.5.0.26296.eop) (Oct. 26, 2026)
-*  Download latest Beta (requires Observatory Core >= 1.5.2): [Aggregator-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/Aggregator-v1.5.0.26296.eop) (Oct. 23, 2026)
+*  Download latest Stable (requires Observatory Core >= 1.5.2): [Aggregator-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/Aggregator-v1.5.1.26332.eop) (Nov 27, 2026)
+*  Download latest Beta (requires Observatory Core >= 1.5.2): [Aggregator-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/Aggregator-v1.5.1.26332.eop) (Nov 27, 2026)
 *  [Details / Changelog](https://github.com/fredjk-gh/ObservatoryPlugins/wiki/Plugin:-Aggregator)
 
 ## Archivist
@@ -39,8 +39,8 @@ The Archivist plugin captures exploration related journals and stores them in a 
 A companion for fleet carrier owners. My favourite feature is the jump cooldown timer. Beta includes Spansh carrier routing integration.
 
 *  Status: Stable + Beta
-*  Download latest Stable (requires Observatory Core >= 1.5.2): [FleetCommander-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/FleetCommander-v1.5.0.26296.eop) (Oct. 26, 2026)
-*  Download latest Beta (requires Observatory Core >= 1.5.2): [FleetCommander-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/FleetCommander-v1.5.0.26296.eop) (Oct. 23, 2026)
+*  Download latest Stable (requires Observatory Core >= 1.5.2): [FleetCommander-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/FleetCommander-v1.5.1.26332.eop) (Nov 27, 2026)
+*  Download latest Beta (requires Observatory Core >= 1.5.2): [FleetCommander-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/FleetCommander-v1.5.1.26332.eop) (Nov 27, 2026)
 *  [Details / Changelog](https://github.com/fredjk-gh/ObservatoryPlugins/wiki/Plugin:-Fleet-Commander)
 
 ## Helm
@@ -59,8 +59,8 @@ Currently testing the following features:
 Suggestions welcomed!
 
 *  Status: Stable + Beta
-*  Download latest Stable (requires Observatory Core >= 1.5.2): [Helm-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/Helm-v1.5.0.26296.eop) (Oct. 26, 2026)
-*  Download latest Beta (requires Observatory Core >= 1.5.2): [Helm-v1.5.0.26296.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.0.26296/Helm-v1.5.0.26296.eop) (Oct. 23, 2026)
+*  Download latest Stable (requires Observatory Core >= 1.5.2): [Helm-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/Helm-v1.5.1.26332.eop) (Nov 27, 2026)
+*  Download latest Beta (requires Observatory Core >= 1.5.2): [Helm-v1.5.1.26332.eop](https://github.com/fredjk-gh/ObservatoryPlugins/releases/download/v1.5.1.26332/Helm-v1.5.1.26332.eop) (Nov 27, 2026)
 *  [Details / Changelog](https://github.com/fredjk-gh/ObservatoryPlugins/wiki/Plugin:-Helm)
 
 ## Stat Scanner
