@@ -11,7 +11,7 @@ namespace com.github.fredjk_gh.PluginCommon.AutoUpdates
 #if DEBUG
         private const string CURRENT_RELEASES_URL = "http://www/Plugins/CurrentReleases.json";
 #else
-        private const string CURRENT_RELEASES_URL = "https://raw.githubusercontent.com/fredjk-gh/ObservatoryPlugins/main/CurrentReleases.json";
+        private const string CURRENT_RELEASES_URL = "https://raw.githubusercontent.com/fredjk-gh/ObservatoryPlugins/refs/heads/main/CurrentReleases.json";
 #endif
         private static readonly JsonSerializerOptions FetchOptions = new()
         {
