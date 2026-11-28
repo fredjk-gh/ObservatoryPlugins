@@ -1,6 +1,5 @@
 ﻿using com.github.fredjk_gh.ObservatoryStatScanner.Records.Interfaces_BaseClasses;
 using com.github.fredjk_gh.PluginCommon.Data.Journals;
-using com.github.fredjk_gh.PluginCommon.Data.Journals.FDevIDs;
 using Observatory.Framework.Files.Journal;
 
 namespace com.github.fredjk_gh.ObservatoryStatScanner.Records.Body
