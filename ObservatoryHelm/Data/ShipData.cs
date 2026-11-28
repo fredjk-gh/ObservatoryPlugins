@@ -62,8 +62,10 @@ namespace com.github.fredjk_gh.ObservatoryHelm.Data
                 if (_loadout is null) return;
 
                 var fsdModule = findFSD(Loadout.Modules);
-                if (fsdModule is not null)
-                    Constants.MaxFuelPerJumpByFSDSizeClass.TryGetValue(fsdModule.Item, out var MaxFuelPerJump);
+                if (fsdModule is not null && Constants.MaxFuelPerJumpByFSDSizeClass.TryGetValue(fsdModule.Item, out var maxFuelPerJump))
+                {
+                    _maxFuelPerJump = (double)maxFuelPerJump;
+                }
 
                 // If FuelCapacity is null, it's probably an old journal that had a different format: "FuelCapacity":2.000000
                 // Ignore and use a default value as that historical data doesn't really matter here.

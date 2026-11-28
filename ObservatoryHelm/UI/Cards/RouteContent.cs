@@ -96,7 +96,7 @@ namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
             _commanderData = _c.Data.For(_c.UIMgr.ForMode().CommanderKey);
 
             // May need to cache the last nav route content.
-            if (_commanderData?.DerivedRoute != null)
+            if (_commanderData?.DerivedRoute is not null)
             {
                 destinationCopyButton.Visible = true;
                 lblOrigin.Text = _commanderData.DerivedRoute.OriginSystem.SystemName;
@@ -111,7 +111,7 @@ namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
                 Expanded = false; // Auto-collapse.
             }
 
-            if (_commanderData?.LastStatistics != null)
+            if (_commanderData?.LastStatistics is not null)
             {
                 lblStatsDistance.Text = $"{_commanderData.LastStatistics.Exploration.TotalHyperspaceDistance:#,##0} Ly";
             }

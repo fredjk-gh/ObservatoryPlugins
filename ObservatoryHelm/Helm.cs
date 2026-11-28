@@ -203,8 +203,7 @@ May use data from Spansh, EDGIS and/or EDAstro. Thanks to MattG for sharing some
                 case NavRouteClear:
                     if (!_c.Data.HasCurrentCommander) break;
 
-                    _c.Data.CommanderData.JumpsRemainingInRoute = 0;
-                    _c.Data.CommanderData.Destination = "";
+                    _c.Data.CommanderData.LastNavRoute = null;
 
                     UpdateCache();
                     _c.UI.ChangeRoute(null);

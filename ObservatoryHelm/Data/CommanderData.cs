@@ -82,12 +82,17 @@ namespace com.github.fredjk_gh.ObservatoryHelm.Data
             set
             {
                 _lastNavRoute = value;
-                JumpsRemainingInRoute = 0;
-                if (_lastNavRoute != null)
+                if (_lastNavRoute is not null)
                 {
                     Destination = value.Route[^1].StarSystem;
                     JumpsRemainingInRoute = value.Route.Count - 1; // Route includes origin system.
                     DerivedRoute = DerivedRouteData.FromNavRouteFile(_lastNavRoute);
+                }
+                else
+                {
+                    JumpsRemainingInRoute = 0;
+                    Destination = string.Empty;
+                    DerivedRoute = null;
                 }
             }
         }
