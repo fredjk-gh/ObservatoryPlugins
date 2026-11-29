@@ -36,7 +36,11 @@ namespace com.github.fredjk_gh.PluginCommon.PluginInterop.Messages
 
         protected override void Unmarshal()
         {
-            // Nothing to do.
+            if (MessageFromInit.MessageType != MESSAGE_TYPE)
+            {
+                throw new ArgumentException($"Provided raw message is not unmarshalable by {this.GetType().Name}.");
+            }
+            // Nothing else needed.
         }
 
     }

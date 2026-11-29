@@ -53,6 +53,8 @@ namespace com.github.fredjk_gh.ObservatoryStatScanner.StateManagement
         internal StateCache Cacheable { get => _stateCache; }
         public Action<Exception, string> ErrorLogger { get => _errorLogger; }
 
+        public bool IsArchivistReplay { get; set; }
+
         public bool IsCommanderKnown
         {
             get => !string.IsNullOrWhiteSpace(_stateCache.LastSeenCommanderName) && _stateCache.IsCommanderKnown(_stateCache.LastSeenCommanderName);

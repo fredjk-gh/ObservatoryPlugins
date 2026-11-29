@@ -74,6 +74,8 @@ namespace com.github.fredjk_gh.ObservatoryStatScanner
             gridCollection.Add(new StatScannerGrid());
             pluginUI = new PluginUI(gridCollection);
 
+            _c.Dispatcher.RegisterHandler<ArchivistCoreJournalReplayState>(HandleArchivistCoreJournalReplayState);
+
             _c.MaybeUpdateGalacticRecords();
 
             if (_c.Cacheable.KnownCommanders.Count == 0)
@@ -138,6 +140,9 @@ namespace com.github.fredjk_gh.ObservatoryStatScanner
 
         public void JournalEvent<TJournal>(TJournal journal) where TJournal : JournalBase
         {
+            // Do nothing if this came from Archivist, to avoid disturbing data.
+            if (_c.IsArchivistReplay) return;
+
             switch (journal)
             {
                 case FileHeader fileHeader:
@@ -630,5 +635,20 @@ namespace com.github.fredjk_gh.ObservatoryStatScanner
             }
             return rendering;
         }
+
+
+        #region Plugin MessageBus handling
+
+        public void HandlePluginMessage(MessageSender sender, PluginMessage messageArgs)
+        {
+            _c.Dispatcher.MaybeHandlePluginMessage(sender, messageArgs, out _);
+        }
+
+        private void HandleArchivistCoreJournalReplayState(ArchivistCoreJournalReplayState archivistReplayState)
+        {
+            _c.IsArchivistReplay = archivistReplayState.Active;
+        }
+
+        #endregion
     }
 }
