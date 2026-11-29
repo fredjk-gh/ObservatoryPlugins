@@ -4,7 +4,7 @@ namespace com.github.fredjk_gh.PluginCommon.PluginInterop.Messages
 {
     public class ArchivistCoreJournalReplayState : PluginMessageWrapper
     {
-        public const string MESSAGE_TYPE = "Ready";
+        public const string MESSAGE_TYPE = "ArchivistCoreJournalReplayState";
 
         internal const string FIELD_ACTIVE = "active";
 
