@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace com.github.fredjk_gh.PluginCommon.UI
+namespace com.github.fredjk_gh.PluginCommon.UI.Winforms
 {
     public static class ListViewExtensions
     {

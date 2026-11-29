@@ -1,4 +1,4 @@
-﻿using com.github.fredjk_gh.PluginCommon.UI;
+﻿using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 
 namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
 {

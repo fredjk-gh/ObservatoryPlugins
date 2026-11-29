@@ -1,4 +1,7 @@
-﻿using com.github.fredjk_gh.PluginCommon.UI.Shared;
+﻿using com.github.fredjk_gh.PluginCommon.UI;
+using com.github.fredjk_gh.PluginCommon.UI.Shared;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 
 namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
 {
@@ -32,13 +35,13 @@ namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
         {
             var dataGridViewCellStyle1 = new DataGridViewCellStyle();
             var dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            tlblLimpetStatus = new com.github.fredjk_gh.PluginCommon.UI.ThemeableImageLabel();
+            tlblLimpetStatus = new ThemeableImageLabel();
             dgvProspectorHistory = new DataGridView();
             tableLayoutPanel1 = new TableLayoutPanel();
             colTimestamp = new DataGridViewTextBoxColumn();
-            colMaterials = new com.github.fredjk_gh.PluginCommon.UI.DGVImageLabelColumn();
+            colMaterials = new DGVImageLabelColumn();
             colMatContent = new DataGridViewTextBoxColumn();
-            colCore = new com.github.fredjk_gh.PluginCommon.UI.DGVImageLabelColumn();
+            colCore = new DGVImageLabelColumn();
             ((System.ComponentModel.ISupportInitialize)dgvProspectorHistory).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -145,12 +148,12 @@ namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
         }
 
         #endregion
-        private com.github.fredjk_gh.PluginCommon.UI.ThemeableImageLabel tlblLimpetStatus;
+        private ThemeableImageLabel tlblLimpetStatus;
         private DataGridView dgvProspectorHistory;
         private TableLayoutPanel tableLayoutPanel1;
         private DataGridViewTextBoxColumn colTimestamp;
-        private PluginCommon.UI.DGVImageLabelColumn colMaterials;
+        private DGVImageLabelColumn colMaterials;
         private DataGridViewTextBoxColumn colMatContent;
-        private PluginCommon.UI.DGVImageLabelColumn colCore;
+        private DGVImageLabelColumn colCore;
     }
 }

@@ -1,6 +1,6 @@
 ﻿using com.github.fredjk_gh.PluginCommon;
-using com.github.fredjk_gh.PluginCommon.UI;
 using com.github.fredjk_gh.PluginCommon.UI.Shared;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms;
 using System.Diagnostics;
 using static com.github.fredjk_gh.ObservatoryAggregator.AggregatorSettings;
 

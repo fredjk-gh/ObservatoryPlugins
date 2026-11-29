@@ -3,6 +3,7 @@ using com.github.fredjk_gh.ObservatoryHelm.Data;
 using com.github.fredjk_gh.ObservatoryHelm.UI.Cards;
 using com.github.fredjk_gh.PluginCommon.UI;
 using com.github.fredjk_gh.PluginCommon.UI.Shared;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 using Observatory.Framework.Files;
 
 namespace com.github.fredjk_gh.ObservatoryHelm.UI

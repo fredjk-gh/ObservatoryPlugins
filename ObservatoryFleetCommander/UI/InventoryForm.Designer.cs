@@ -1,4 +1,6 @@
-﻿namespace com.github.fredjk_gh.ObservatoryFleetCommander.UI
+﻿using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
+
+namespace com.github.fredjk_gh.ObservatoryFleetCommander.UI
 {
     partial class InventoryForm
     {
@@ -35,11 +37,11 @@
             lblLastUpdatedValue = new Label();
             lblKnownCargoUsageValue = new Label();
             label5 = new Label();
-            tlblInventory = new com.github.fredjk_gh.PluginCommon.UI.ThemeableImageLabel();
+            tlblInventory = new ThemeableImageLabel();
             lblDockingAccessValue = new Label();
             lblCapacityFreeValue = new Label();
             label1 = new Label();
-            tlblCargo = new com.github.fredjk_gh.PluginCommon.UI.ThemeableImageLabel();
+            tlblCargo = new ThemeableImageLabel();
             label6 = new Label();
             invSplitter = new SplitContainer();
             dgvInventory = new DataGridView();
@@ -374,7 +376,7 @@
         private Label label6;
         private Label label2;
         private Label lblCapacityFreeValue;
-        private PluginCommon.UI.ThemeableImageLabel tlblCargo;
+        private ThemeableImageLabel tlblCargo;
         private ToolTip tTips;
         private Label lblKnownCargoUsageValue;
         private DataGridViewTextBoxColumn colQty;
@@ -383,7 +385,7 @@
         private DataGridViewTextBoxColumn colTradeQty;
         private DataGridViewTextBoxColumn colTradeItemName;
         private DataGridViewCheckBoxColumn colBlkMarket;
-        private PluginCommon.UI.ThemeableImageLabel tlblInventory;
+        private ThemeableImageLabel tlblInventory;
         private TextBox txtMessages;
         private Label label3;
     }

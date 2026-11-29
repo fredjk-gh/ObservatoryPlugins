@@ -52,24 +52,29 @@
 	    <AutoGen>True</AutoGen>
 	    <DependentUpon>Images.resx</DependentUpon>
 	  </Compile>
-	  <Compile Update="UI\CollapsibleGroupBoxContent.cs">
+	  <Compile Update="UI\Winforms\Controls\CollapsibleGroupBoxContent.cs">
 	    <SubType>UserControl</SubType>
 	  </Compile>
-	  <Compile Update="UI\CollapsibleGroupBox.cs">
+	  <Compile Update="UI\Winforms\Controls\CollapsibleGroupBox.cs">
 	    <SubType>UserControl</SubType>
 	  </Compile>
-	  <Compile Update="UI\ScalableImageButton.cs">
+	  <Compile Update="UI\Winforms\Controls\ScalableImageButton.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
-	  <Compile Update="UI\ScalableLabel.cs">
+	  <Compile Update="UI\Winforms\Controls\ScalableLabel.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
-	  <Compile Update="UI\ThemeableImageLabel.cs">
+	  <Compile Update="UI\Winforms\Controls\ThemeableImageLabel.cs">
 	    <SubType>UserControl</SubType>
 	  </Compile>
-	  <Compile Update="UI\ThemeableImageButton.cs">
+	  <Compile Update="UI\Winforms\Controls\ThemeableImageButton.cs">
 	    <SubType>Component</SubType>
 	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="UI\Eto\Controls\" />
+	  <Folder Include="UI\Eto\Forms\" />
 	</ItemGroup>
 
 </Project>

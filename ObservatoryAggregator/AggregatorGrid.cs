@@ -3,8 +3,8 @@ using com.github.fredjk_gh.PluginCommon;
 using com.github.fredjk_gh.PluginCommon.Data;
 using com.github.fredjk_gh.PluginCommon.Data.Journals;
 using com.github.fredjk_gh.PluginCommon.Data.Journals.FDevIDs;
-using com.github.fredjk_gh.PluginCommon.UI;
 using com.github.fredjk_gh.PluginCommon.UI.Shared;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms;
 using static com.github.fredjk_gh.ObservatoryAggregator.BodySummary;
 
 

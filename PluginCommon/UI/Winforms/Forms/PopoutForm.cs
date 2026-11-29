@@ -1,4 +1,4 @@
-﻿namespace com.github.fredjk_gh.PluginCommon.UI.Forms
+﻿namespace com.github.fredjk_gh.PluginCommon.UI.Winforms.Forms
 {
     public partial class PopoutForm : Form
     {

@@ -4,8 +4,8 @@ using System.Diagnostics;
 using com.github.fredjk_gh.ObservatoryHelm.Data;
 using com.github.fredjk_gh.PluginCommon;
 using com.github.fredjk_gh.PluginCommon.Data.Journals.FDevIDs;
-using com.github.fredjk_gh.PluginCommon.UI;
 using com.github.fredjk_gh.PluginCommon.UI.Shared;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 
 namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
 {

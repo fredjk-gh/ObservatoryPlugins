@@ -496,21 +496,32 @@ May use data from Spansh, EDGIS and/or EDAstro. Thanks to MattG for sharing some
                 // Don't run this on the UI thread! It guts performance.
                 Task.Run(() =>
                 {
-                    _c.SetResendAll(true);
-                    foreach (var item in systemInfo.SystemJournalEntries)
+                    try
                     {
-                        string json = item.ToString();
-                        Debug.WriteLine($"[{DateTime.Now:mm:ss.fff}] Archivist: Sharing journal via Core: {json}");
-                        _c.Core.DeserializeEvent(json, true);
-                    }
-                    _c.SetResendAll(false);
+                        // Tell other aware plugins replay journals are incoming.
+                        _c.Dispatcher.SendMessage(ArchivistCoreJournalReplayState.New(true));
+                        _c.SetResendAll(true);
 
-                    _c.Core.ExecuteOnUIThread(() =>
+                        foreach (var item in systemInfo.SystemJournalEntries)
+                        {
+                            string json = item.ToString();
+                            Debug.WriteLine($"[{DateTime.Now:mm:ss.fff}] Archivist: Sharing journal via Core: {json}");
+                            _c.Core.DeserializeEvent(json, true);
+                        }
+
+                        _c.Core.ExecuteOnUIThread(() =>
+                        {
+                            _c.UI.SetMessage($"Shared {systemInfo.SystemJournalEntries.Count} events for {systemInfo.SystemName} from {Misc.SplitCamelCase(dataOrigin.ToString())} via Journal Replay.");
+                        });
+
+                        // Skip this -- full replay will re-fire notifications anyway.
+                        // MaybeAlsoShareNotificationData(systemInfo);
+                    }
+                    finally
                     {
-                        _c.UI.SetMessage($"Shared {systemInfo.SystemJournalEntries.Count} events for {systemInfo.SystemName} from {Misc.SplitCamelCase(dataOrigin.ToString())} via Journal Replay.");
-                    });
-                    // Skip this -- full replay will re-fire notifications anyway.
-                    // MaybeAlsoShareNotificationData(systemInfo);
+                        _c.SetResendAll(false);
+                        _c.Dispatcher.SendMessage(ArchivistCoreJournalReplayState.New(false));
+                    }
                 });
             }
 

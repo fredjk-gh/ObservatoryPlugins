@@ -1,4 +1,4 @@
-﻿using com.github.fredjk_gh.PluginCommon.UI;
+﻿using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 
 namespace com.github.fredjk_gh.ObservatoryArchivist.UI
 {
@@ -35,7 +35,7 @@ namespace com.github.fredjk_gh.ObservatoryArchivist.UI
             txtJson = new TextBox();
             btnClose = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            btnFontSizeIcon = new PluginCommon.UI.ThemeableImageButton();
+            btnFontSizeIcon = new ThemeableImageButton();
             tbFontSize = new TrackBar();
             ttip = new ToolTip(components);
             tableLayoutPanel1.SuspendLayout();

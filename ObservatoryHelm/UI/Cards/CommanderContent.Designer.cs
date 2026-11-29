@@ -1,4 +1,6 @@
-﻿namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
+﻿using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
+
+namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
 {
     partial class CommanderContent
     {
@@ -31,7 +33,7 @@
             lblLastActive = new Label();
             label2 = new Label();
             cbCommander = new ComboBox();
-            tbtnRealtimeLock = new com.github.fredjk_gh.PluginCommon.UI.ThemeableImageButton();
+            tbtnRealtimeLock = new ThemeableImageButton();
             lblUIMode = new Label();
             tableLayoutPanel1 = new TableLayoutPanel();
             tableLayoutPanel1.SuspendLayout();
@@ -131,7 +133,7 @@
         private Label lblLastActive;
         private Label label2;
         private ComboBox cbCommander;
-        private PluginCommon.UI.ThemeableImageButton tbtnRealtimeLock;
+        private ThemeableImageButton tbtnRealtimeLock;
         private Label lblUIMode;
         private TableLayoutPanel tableLayoutPanel1;
     }

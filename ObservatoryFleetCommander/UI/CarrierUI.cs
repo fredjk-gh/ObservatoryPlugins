@@ -4,6 +4,7 @@ using com.github.fredjk_gh.PluginCommon;
 using com.github.fredjk_gh.PluginCommon.PluginInterop.Messages;
 using com.github.fredjk_gh.PluginCommon.PluginInterop.Messages.Data;
 using com.github.fredjk_gh.PluginCommon.UI;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 using com.github.fredjk_gh.PluginCommon.Utilities;
 using Observatory.Framework.Files.ParameterTypes;
 using System.Data;

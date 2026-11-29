@@ -3,7 +3,8 @@ using System.ComponentModel.Design;
 using System.Diagnostics;
 using com.github.fredjk_gh.ObservatoryHelm.Data;
 using com.github.fredjk_gh.PluginCommon.Data.Journals;
-using com.github.fredjk_gh.PluginCommon.UI;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms;
+using com.github.fredjk_gh.PluginCommon.UI.Winforms.Controls;
 
 namespace com.github.fredjk_gh.ObservatoryHelm.UI.Cards
 {
